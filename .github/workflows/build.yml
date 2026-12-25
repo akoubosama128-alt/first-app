@@ -36,6 +36,7 @@ jobs:
           s = s.replace('uses-material-design: true', 'uses-material-design: true\n  assets:\n    - assets/scissors.jpg', 1)
           open(p, 'w').write(s)
           PY
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             convert assets/icon.jpg -resize ${d#*:}x${d#*:} android/app/src/main/res/mipmap-${d%:*}/ic_launcher.png
           done
